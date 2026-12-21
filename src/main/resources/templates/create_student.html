@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create student</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" th:href="@{/students}">student management system</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" th:href="@{/students}">student management</a>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+<main class="container py-5">
+    <h1 class="mb-4">Create student</h1>
+    <form th:action="@{/students}" th:object="${student}" method="post" class="col-lg-6">
+        <div class="mb-3">
+            <label for="firstname" class="form-label">First name</label>
+            <input id="firstname" type="text" th:field="*{firstname}" class="form-control"
+                   placeholder="Enter first name" required>
+        </div>
+        <div class="mb-3">
+            <label for="lastname" class="form-label">Last name</label>
+            <input id="lastname" type="text" th:field="*{lastname}" class="form-control"
+                   placeholder="Enter last name" required>
+        </div>
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input id="email" type="email" th:field="*{email}" class="form-control"
+                   placeholder="Enter email" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Save student</button>
+        <a th:href="@{/students}" class="btn btn-secondary">Cancel</a>
+    </form>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
